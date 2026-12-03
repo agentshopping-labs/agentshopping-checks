@@ -1,0 +1,15 @@
+{
+  "scope_name": "agentshopping.org homepage — own domain, info profile",
+  "profile": "info",
+  "base_url": "https://agentshopping.org/",
+  "agent_user_agent": "GPTBot/1.0",
+  "task": {
+    "url": "https://agentshopping.org/",
+    "expect": {
+      "type": "contains",
+      "value": "$300"
+    }
+  },
+  "nonexistent_path": "/nonexistent-path-",
+  "act_probes": []
+}

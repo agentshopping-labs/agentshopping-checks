@@ -1,0 +1,135 @@
+{
+  "report_schema": "agentshopping-checks/report/v1",
+  "generated_at": "2026-12-03T14:16:02Z",
+  "checker": {
+    "name": "AgentShopping Checks",
+    "version": "0.1.0"
+  },
+  "spec": {
+    "name": "AgentReady",
+    "version": "v2.0.1",
+    "commit": "db79f1079afe1057380b1ab1cbb8409cdb158f3b",
+    "canonical": "https://agentready.org"
+  },
+  "task": {
+    "scope_name": "agentshopping.org homepage — own domain, info profile",
+    "profile": "info",
+    "base_url": "https://agentshopping.org/",
+    "agent_user_agent": "GPTBot/1.0",
+    "task": {
+      "url": "https://agentshopping.org/",
+      "expect": {
+        "type": "contains",
+        "value": "$300"
+      }
+    },
+    "nonexistent_path": "/nonexistent-path-",
+    "act_probes": [],
+    "nonexistent_url": "https://agentshopping.org/nonexistent-path-a2a4e6b18952"
+  },
+  "evidence_manifest": "exchanges.json",
+  "results": [
+    {
+      "requirement_id": "AR-FIND-01",
+      "requirement_title": "Public content must not be blocked from agents and crawlers",
+      "verdict": "pass",
+      "sub_checks": [
+        {
+          "name": "robots_rules",
+          "scope": "https://agentshopping.org/robots.txt evaluated as GPTBot/1.0",
+          "expectation": "declared agent is not disallowed from public content",
+          "observed": "robots rules allow GPTBot/1.0 on https://agentshopping.org/",
+          "verdict": "pass",
+          "exchange_ids": [
+            "ex001"
+          ],
+          "notes": ""
+        },
+        {
+          "name": "agent_fetch",
+          "scope": "https://agentshopping.org/ with User-Agent GPTBot/1.0",
+          "expectation": "a request carrying the agent identity reaches public content",
+          "observed": "target returned 200 to the agent identity",
+          "verdict": "pass",
+          "exchange_ids": [
+            "ex002"
+          ],
+          "notes": "a generic client succeeding would not prove the agent passes network defenses"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "requirement_id": "AR-READ-01",
+      "requirement_title": "The expected answer must be present in the initial HTML",
+      "verdict": "pass",
+      "sub_checks": [
+        {
+          "name": "answer_in_initial_html",
+          "scope": "https://agentshopping.org/",
+          "expectation": "contains: $300",
+          "observed": "declared expected answer found in initial HTML (contains)",
+          "verdict": "pass",
+          "exchange_ids": [
+            "ex003"
+          ],
+          "notes": ""
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "requirement_id": "AR-READ-02",
+      "requirement_title": "HTTP status codes must be accurate, including real 404s",
+      "verdict": "pass",
+      "sub_checks": [
+        {
+          "name": "known_good_status",
+          "scope": "https://agentshopping.org/",
+          "expectation": "status 200",
+          "observed": "known-good page returned 200",
+          "verdict": "pass",
+          "exchange_ids": [
+            "ex003"
+          ],
+          "notes": ""
+        },
+        {
+          "name": "missing_path_status",
+          "scope": "https://agentshopping.org/nonexistent-path-a2a4e6b18952",
+          "expectation": "real 404 for a path the site owner confirms does not exist",
+          "observed": "declared nonexistent path returned a real 404",
+          "verdict": "pass",
+          "exchange_ids": [
+            "ex004"
+          ],
+          "notes": ""
+        },
+        {
+          "name": "rate_limit_observation",
+          "scope": "all captured exchanges",
+          "expectation": "429 and Retry-After are only claimed when actually observed",
+          "observed": "no 429 observed; rate limiting was not induced against the production site",
+          "verdict": "not_applicable",
+          "exchange_ids": [],
+          "notes": ""
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "requirement_id": "AR-ACT-10",
+      "requirement_title": "A product agents act on must expose at least one agent interface",
+      "verdict": "not_applicable",
+      "sub_checks": [],
+      "notes": "declared profile is informational; ACT requirements do not apply"
+    }
+  ],
+  "exit_code": 0,
+  "verdict_summary": {
+    "pass": 3,
+    "fail": 0,
+    "inconclusive": 0,
+    "not_applicable": 1
+  }
+}

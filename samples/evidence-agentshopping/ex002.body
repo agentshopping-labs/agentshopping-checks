@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgentShopping — machine-readable infrastructure supply for buyer agents</title>
+<meta name="description" content="A dated, sourced catalog of small-server supply with an explainable requirement matcher for AI agents. Explicitly lists what is not verified.">
+<link rel="canonical" href="https://agentshopping.org/">
+<style>
+:root{--bg:#0f1216;--card:#171c22;--text:#e8edf2;--muted:#9aa7b4;--line:#2a333d;--accent:#7fd1a6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:880px;margin:0 auto;padding:48px 20px 72px}
+a{color:var(--accent)}h1{font-size:30px;line-height:1.25;margin:0 0 12px}h2{font-size:19px;margin:32px 0 8px}
+p,li{color:var(--muted)}code{background:#20272f;color:#cfe6d8;padding:2px 5px;border-radius:4px;font-size:13px}
+pre{background:#20272f;border:1px solid var(--line);border-radius:8px;padding:14px;overflow:auto;font-size:13px;color:#cfe6d8}
+pre code{background:none;padding:0}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:18px 0}
+.tag{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.small{font-size:13px}.warn{border-left:3px solid #d9a441;padding-left:14px}
+footer{border-top:1px solid var(--line);margin-top:40px;padding-top:20px;font-size:13px;color:var(--muted)}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "AgentShopping infrastructure supply catalog",
+  "description": "Machine-readable small-server supply catalog with verified facts, explicit unverified fields, and an explainable requirement matcher.",
+  "url": "https://agentshopping.org/",
+  "temporalCoverage": "2026-11-08/..",
+  "creator": {"@type": "Organization", "name": "AgentShopping", "url": "https://agentshopping.org"},
+  "distribution": [
+    {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://agentshopping.org/api/v1/offers.json"},
+    {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://agentshopping.org/api/v1/schema.json"}
+  ],
+  "variableMeasured": ["commission rate", "billing model", "suitable workload", "unverified fields"]
+}
+</script>
+</head>
+<body><main>
+<p class="tag">AgentShopping · protocol skeleton</p>
+<h1>Infrastructure supply that buyer agents can actually read</h1>
+<p>Most hosting content is written for humans and full of unstated assumptions. This site publishes a <strong>machine-readable catalog</strong>, a <strong>deterministic matcher</strong>, and an explicit list of <strong>what has not been verified</strong>. An AI assistant can consume it without guessing.</p>
+
+<div class="card warn">
+<p><strong>Honest status:</strong> there is currently <strong>one supply partner</strong>. This is a working protocol skeleton, not a liquid marketplace. It does not hold funds, process orders, or claim to rank products.</p>
+</div>
+
+<div class="card">
+<h2 style="margin-top:0">Independent web scraping API benchmark</h2>
+<p>We ran three full rounds of real, reproducible tests against a frozen corpus of 20 US URLs across Firecrawl, ZenRows and Bright Data free tiers — first-attempt success, latency and failure classes by workload scenario, with the harness and data downloads. No composite ranking.</p>
+<p><a href="/benchmark/">Read the benchmark</a> · <a href="/data/benchmark-v1.json">raw data (JSON)</a></p>
+</div>
+
+<div class="card">
+<h2 style="margin-top:0">Hire the maintainer</h2>
+<p>Scraping feasibility diagnostics ($300 flat, 100% credited to an $800+ pipeline), production scraping pipelines and MCP servers, with prices, scope limits and what you can verify before paying. <a href="/services.html">Services and pricing</a>.</p>
+</div>
+
+<h2>For agents</h2>
+<pre><code>GET /.well-known/agent-card.json     # discovery
+GET /api/v1/intents/index.json      # 100 buyer intents
+GET /api/v1/intents/{id}.json        # one intent shape
+GET /api/v1/offers.json             # supply catalog
+GET /api/v1/schema.json             # match request schema
+GET /api/v1/matches/{workload}.json # explainable match result
+GET /llms.txt                       # plain-language notes for models
+GET /api/v1/match.py                # reference matcher (pure function)</code></pre>
+<p class="small">See the <a href="/agents.html">integration notes</a> for examples and policy constraints.</p>
+
+<h2>Design rules</h2>
+<ul>
+<li><strong>Facts carry a date and a source.</strong> Anything unverified appears in <code>unverified_fields</code>.</li>
+<li><strong>No scores, no "best".</strong> The matcher returns matches or rejections with reasons, not a ranking.</li>
+<li><strong>No invented benchmarks.</strong> Only reproducible measurements with published data — see <a href="/benchmark/">the benchmark</a>.</li>
+<li><strong>No hidden clicks.</strong> Every provider link needs an informed click; no auto-redirect or iframe.</li>
+<li><strong>No funds pass through this site.</strong> Discovery and routing only.</li>
+</ul>
+
+<h2>Examples</h2>
+<div class="card">
+<p><a href="/api/v1/matches/personal_proxy.json">Personal proxy workload → matched, with reasons</a></p>
+<p><a href="/api/v1/matches/gpu_inference.json">GPU inference workload → rejected, with reasons</a></p>
+<p class="small">Rejections are a feature. A catalog that only ever says "yes" is an ad, not a tool.</p>
+</div>
+
+<h2>Reference &amp; guides</h2>
+<ul>
+<li><a href="/facts.html">VPS buying facts with sources and dates</a> — citation-ready.</li>
+<li><a href="/intents.html">100 buyer-agent transaction intents</a> — machine-readable request shapes.</li>
+<li><a href="/requests.html">100 fillable quote requests</a> — one page per intent, with required fields, supplier questions and ready-to-send text.</li>
+<li><a href="/ecosystem.html">Open-source agent projects we reference</a> — relationship and verified submission channels.</li>
+<li><strong>Listed in the official MCP Registry</strong> as <code>org.agentshopping/intent-catalog</code> v0.2.0 — <a href="https://github.com/wken2238-byte/agentshopping-mcp">source</a> · <a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=agentshopping">verify</a>. The registry is in preview and may reset data.</li>
+<li><a href="/guides/12-month-vps-cost.html">Compare VPS quotes on a 12-month basis</a></li>
+<li><a href="/guides/self-hosted-agent-vps.html">What a small VPS can and cannot run for self-hosted agents</a></li>
+<li><a href="/guides/affiliate-attribution.html">Affiliate attribution for hosting referrals</a></li>
+<li><a href="/guides/choose-vps.html">How to choose a small VPS: a checklist before you pay</a></li>
+</ul>
+<p><a href="/guides/choose-vps.html">How to choose a small VPS: a checklist before you pay</a> · <a href="/review/racknerd-kvm-vps.html">RackNerd KVM VPS: what we actually rent and why</a></p>
+
+<div class="card">
+<h2>How this site is funded</h2>
+<p class="small">Outbound provider links are affiliate links. We may receive a commission at no extra cost to you. Limitations and unknowns are published even when they make a product less attractive. <a href="/disclosure.html">Full disclosure</a>.</p>
+</div>
+
+<footer>
+<p>Independent single-maintainer site. Not affiliated with any provider beyond ordinary affiliate relationships.</p>
+<p><a href="/services.html">Hire me</a> · <a href="/agents.html">For agents</a> · <a href="/disclosure.html">Disclosure</a> · <a href="/llms.txt">llms.txt</a></p>
+</footer>
+</main></body></html>

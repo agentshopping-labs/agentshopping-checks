@@ -1,0 +1,82 @@
+{
+  "ex001": {
+    "id": "ex001",
+    "method": "GET",
+    "url": "https://shop.example/robots.txt",
+    "user_agent": "agent",
+    "requested_at": "2026-12-04T09:00:00Z",
+    "elapsed_ms": null,
+    "status": 200,
+    "headers": {
+      "Content-Type": "text/html"
+    },
+    "body_file": "ex001.body",
+    "body_sha256": "fixture",
+    "body_length": 23,
+    "error": null
+  },
+  "ex002": {
+    "id": "ex002",
+    "method": "GET",
+    "url": "https://shop.example/",
+    "user_agent": "GPTBot/1.0",
+    "requested_at": "2026-12-04T09:00:00Z",
+    "elapsed_ms": null,
+    "status": 200,
+    "headers": {
+      "Content-Type": "text/html"
+    },
+    "body_file": "ex002.body",
+    "body_sha256": "fixture",
+    "body_length": 4,
+    "error": null
+  },
+  "ex003": {
+    "id": "ex003",
+    "method": "GET",
+    "url": "https://shop.example/products/blue-variant",
+    "user_agent": "agent",
+    "requested_at": "2026-12-04T09:00:00Z",
+    "elapsed_ms": null,
+    "status": 200,
+    "headers": {
+      "Content-Type": "text/html"
+    },
+    "body_file": "ex003.body",
+    "body_sha256": "fixture",
+    "body_length": 58,
+    "error": null
+  },
+  "ex004": {
+    "id": "ex004",
+    "method": "GET",
+    "url": "https://shop.example/nonexistent-path-fixture",
+    "user_agent": "agent",
+    "requested_at": "2026-12-04T09:00:00Z",
+    "elapsed_ms": null,
+    "status": 404,
+    "headers": {
+      "Content-Type": "text/html"
+    },
+    "body_file": "ex004.body",
+    "body_sha256": "fixture",
+    "body_length": 9,
+    "error": null
+  },
+  "ex005": {
+    "id": "ex005",
+    "method": "GET",
+    "url": "https://shop.example/mcp",
+    "user_agent": "agent",
+    "requested_at": "2026-12-04T09:00:00Z",
+    "elapsed_ms": null,
+    "status": 405,
+    "headers": {
+      "Content-Type": "text/html"
+    },
+    "body_file": "ex005.body",
+    "body_sha256": "fixture",
+    "body_length": 17,
+    "error": null
+  }
+}
