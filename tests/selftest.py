@@ -123,12 +123,44 @@ def main() -> int:
     check("combine fail wins", combine_verdicts([PASS, FAIL, INCONCLUSIVE]), FAIL)
     check("combine all na", combine_verdicts([NOT_APPLICABLE]), NOT_APPLICABLE)
 
+    # 8. evidence integrity: a clean bundle verifies, a one-byte edit is caught.
+    import json
+    import tempfile
+    from hashlib import sha256
+
+    from checks.engine import _build_report
+    from checks.replay import verify_evidence
+
+    with tempfile.TemporaryDirectory() as tmp:
+        d = Path(tmp)
+        body = b"home page"
+        record = ex("i1", "https://x.test/", status=200, body=body)[0]
+        rec = record
+        rec.body_sha256 = sha256(body).hexdigest()
+        (d / "exchanges.json").write_text(
+            json.dumps({rec.id: rec.to_dict()}, indent=2), encoding="utf-8"
+        )
+        (d / (rec.id + ".body")).write_bytes(body)
+        report = _build_report(
+            {"base_url": "https://x.test/", "task": {"url": "https://x.test/", "expect": {"type": "contains", "value": "home"}},
+             "agent_user_agent": "GPTBot/1.0"},
+            [],
+            str(d),
+            [rec],
+        )
+        clean = verify_evidence(report, str(d))
+        check("integrity clean", str(clean["verified"]), "True")
+        check("integrity digest present", str(bool(clean["exchanges_declared"])), "True")
+        (d / (rec.id + ".body")).write_bytes(body + b"x")
+        dirty = verify_evidence(report, str(d))
+        check("integrity tamper caught", str(dirty["verified"]), "False")
+
     if failures:
         print("FAILURES:")
         for f in failures:
             print(" -", f)
         return 1
-    print("all self-test checks passed (10 assertions)")
+    print("all self-test checks passed (13 assertions)")
     return 0
 
 

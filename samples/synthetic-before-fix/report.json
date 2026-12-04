@@ -1,9 +1,9 @@
 {
   "report_schema": "agentshopping-checks/report/v1",
-  "generated_at": "2026-12-03T14:16:52Z",
+  "generated_at": "2026-12-04T04:30:31Z",
   "checker": {
     "name": "AgentShopping Checks",
-    "version": "0.1.0"
+    "version": "0.1.1"
   },
   "spec": {
     "name": "AgentReady",
@@ -29,6 +29,59 @@
     ]
   },
   "evidence_manifest": "exchanges.json",
+  "evidence_manifest_sha256": "08c49441f58f5c936c35ca81a4ba9520adb711911efc373dd238534df09d7414",
+  "evidence": [
+    {
+      "exchange_id": "ex001",
+      "url": "https://shop.example/robots.txt",
+      "user_agent": "agent",
+      "requested_at": "2026-12-04T09:00:00Z",
+      "status": 200,
+      "body_sha256": "fixture",
+      "body_length": 23,
+      "error": null
+    },
+    {
+      "exchange_id": "ex002",
+      "url": "https://shop.example/",
+      "user_agent": "GPTBot/1.0",
+      "requested_at": "2026-12-04T09:00:00Z",
+      "status": 200,
+      "body_sha256": "fixture",
+      "body_length": 4,
+      "error": null
+    },
+    {
+      "exchange_id": "ex003",
+      "url": "https://shop.example/products/blue-variant",
+      "user_agent": "agent",
+      "requested_at": "2026-12-04T09:00:00Z",
+      "status": 200,
+      "body_sha256": "fixture",
+      "body_length": 67,
+      "error": null
+    },
+    {
+      "exchange_id": "ex004",
+      "url": "https://shop.example/nonexistent-path-fixture",
+      "user_agent": "agent",
+      "requested_at": "2026-12-04T09:00:00Z",
+      "status": 200,
+      "body_sha256": "fixture",
+      "body_length": 31,
+      "error": null
+    },
+    {
+      "exchange_id": "ex005",
+      "url": "https://shop.example/mcp",
+      "user_agent": "agent",
+      "requested_at": "2026-12-04T09:00:00Z",
+      "status": 404,
+      "body_sha256": "fixture",
+      "body_length": 9,
+      "error": null
+    }
+  ],
   "results": [
     {
       "requirement_id": "AR-FIND-01",

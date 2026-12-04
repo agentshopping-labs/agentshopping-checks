@@ -54,10 +54,40 @@ def run_live(task: dict[str, Any], evidence_dir: str, timeout: int) -> dict[str,
     ]
 
     store.save_manifest()
-    return _build_report(task, results, evidence_dir)
+    return _build_report(task, results, evidence_dir, list(store.exchanges.values()))
 
 
-def _build_report(task: dict[str, Any], results, evidence_dir: str) -> dict[str, Any]:
+def _evidence_digests(exchanges) -> list[dict[str, Any]]:
+    """Self-verifying digest of every captured exchange, embedded in the report."""
+    out = []
+    for ex in sorted(exchanges, key=lambda e: e.id):
+        out.append(
+            {
+                "exchange_id": ex.id,
+                "url": ex.url,
+                "user_agent": ex.user_agent,
+                "requested_at": ex.requested_at,
+                "status": ex.status,
+                "body_sha256": ex.body_sha256,
+                "body_length": ex.body_length,
+                "error": ex.error,
+            }
+        )
+    return out
+
+
+def _manifest_sha256(evidence_dir: str) -> str | None:
+    from hashlib import sha256
+    from pathlib import Path
+
+    path = Path(evidence_dir) / "exchanges.json"
+    if not path.exists():
+        return None
+    return sha256(path.read_bytes()).hexdigest()
+
+
+def _build_report(task: dict[str, Any], results, evidence_dir: str,
+                  exchanges=None) -> dict[str, Any]:
     verdicts = [r.verdict for r in results]
     if FAIL in verdicts:
         exit_code = meta.EXIT_CONFIRMED_FAILURE
@@ -78,6 +108,8 @@ def _build_report(task: dict[str, Any], results, evidence_dir: str) -> dict[str,
         },
         "task": task,
         "evidence_manifest": "exchanges.json",
+        "evidence_manifest_sha256": _manifest_sha256(evidence_dir),
+        "evidence": _evidence_digests(exchanges) if exchanges else [],
         "results": [r.to_dict() for r in results],
         "exit_code": exit_code,
         "verdict_summary": {

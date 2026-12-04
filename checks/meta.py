@@ -1,7 +1,7 @@
 """Pinned versions. The checker never silently drifts to a newer spec."""
 
 CHECKER_NAME = "AgentShopping Checks"
-CHECKER_VERSION = "0.1.0"
+CHECKER_VERSION = "0.1.1"
 
 SPEC_NAME = "AgentReady"
 SPEC_VERSION = "v2.0.1"

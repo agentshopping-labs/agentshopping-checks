@@ -60,8 +60,15 @@ def main(argv: list[str] | None = None) -> int:
     report = json.loads(Path(args.report).read_text(encoding="utf-8"))
     result = replay_evidence(report, args.evidence_dir)
     print(json.dumps(result["comparison"], indent=2))
+    integrity = result["evidence_integrity"]
+    print(f"evidence integrity: verified={integrity['verified']} "
+          f"checked={integrity['exchanges_checked']}/{integrity['exchanges_declared']}")
+    for problem in integrity["problems"]:
+        print(f"  ! {problem}")
     print("all identical:", result["all_identical"])
-    return 0 if result["all_identical"] else 2
+    if not result["all_identical"] or not integrity["verified"]:
+        return 2
+    return 0
 
 
 if __name__ == "__main__":

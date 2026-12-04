@@ -35,15 +35,51 @@ Zero third-party dependencies; Python 3 standard library only.
 python3 cli.py run samples/task-agentshopping.json \
   --evidence-dir out/evidence --report out/report.json
 
-# 2. Offline replay: same evidence must produce the same verdict
+# 2. Offline replay: same evidence must produce the same verdict,
+#    and the stored bytes must still match the hashes in the report
 python3 cli.py replay out/report.json --evidence-dir out/evidence
 ```
+
+### Point it at your own domain
+
+Copy `samples/task-agentshopping.json` and edit five fields — nothing else is
+required:
+
+```bash
+cp samples/task-agentshopping.json my-task.json
+```
+
+| Field | What to put | Why it matters |
+|---|---|---|
+| `base_url` | your origin, e.g. `https://shop.example/` | robots rules and the agent-identity fetch are read from it |
+| `profile` | `info` or `product` | only `product` runs the agent-interface probe; a content site is `not_applicable` |
+| `agent_user_agent` | the crawler you care about, e.g. `GPTBot/1.0` | proves the named agent is not blocked, not that "some client got in" |
+| `task.url` + `task.expect` | one page and the exact answer a buyer would ask for | `expect` is `{"type": "contains", "value": "..."}`; a page with no answer fails |
+| `act_probes` | `["/mcp"]` or your CLI entry path (product only) | "not found" is `inconclusive`, never a red card |
+
+```bash
+python3 cli.py run my-task.json --evidence-dir out/evidence --report out/report.json
+```
+
+Nothing leaves your machine. The run makes four to six ordinary HTTP requests
+as a named crawler, stores the raw bodies locally, and writes one JSON report.
 
 ### CI exit codes
 
 - `0` — every applicable requirement passed with evidence
 - `1` — at least one confirmed failure
 - `2` — no confirmed failure, but checks are incomplete or errored
+
+`replay` returns `2` when a verdict no longer matches, or when the evidence on
+disk no longer matches the hashes recorded in the report.
+
+### What a report contains
+
+Every result carries `expectation`, `observed`, `verdict`, and the `exchange_ids`
+it rests on. The report also embeds a digest per exchange (`body_sha256`,
+`status`, `url`, `user_agent`, `requested_at`) plus `evidence_manifest_sha256`,
+so a reviewer can confirm the cited bytes were not edited after capture — no
+trust in the reporter required.
 
 The same evidence replayed offline always yields the same verdict. A live
 rescan of a changing website is not promised to match an earlier report.

@@ -93,7 +93,7 @@ def _write_case(dir_path: Path, fixed: bool) -> dict:
         ),
         evaluate_act_10(TASK, [by["https://shop.example/mcp"]], loader),
     ]
-    report = _build_report(TASK, results, str(dir_path))
+    report = _build_report(TASK, results, str(dir_path), exchanges)
     (dir_path / "report.json").write_text(json.dumps(report, indent=2))
     return report
 
