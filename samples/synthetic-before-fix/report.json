@@ -1,6 +1,6 @@
 {
   "report_schema": "agentshopping-checks/report/v1",
-  "generated_at": "2026-12-04T04:30:31Z",
+  "generated_at": "2026-12-06T11:07:31Z",
   "checker": {
     "name": "AgentShopping Checks",
     "version": "0.1.1"
@@ -29,7 +29,7 @@
     ]
   },
   "evidence_manifest": "exchanges.json",
-  "evidence_manifest_sha256": "08c49441f58f5c936c35ca81a4ba9520adb711911efc373dd238534df09d7414",
+  "evidence_manifest_sha256": "6ec7c5e3e50c34e4cc18bac3af3dce4ccfd90de1515aa864ab6d60eaee2b75bf",
   "evidence": [
     {
       "exchange_id": "ex001",
@@ -37,7 +37,7 @@
       "user_agent": "agent",
       "requested_at": "2026-12-04T09:00:00Z",
       "status": 200,
-      "body_sha256": "fixture",
+      "body_sha256": "16ceb5ee3e0dc13aa9adf31a3ebbe45a1d965b8c2b9f72eaf84e5911e140ed95",
       "body_length": 23,
       "error": null
     },
@@ -47,7 +47,7 @@
       "user_agent": "GPTBot/1.0",
       "requested_at": "2026-12-04T09:00:00Z",
       "status": 200,
-      "body_sha256": "fixture",
+      "body_sha256": "4ea140588150773ce3aace786aeef7f4049ce100fa649c94fbbddb960f1da942",
       "body_length": 4,
       "error": null
     },
@@ -57,7 +57,7 @@
       "user_agent": "agent",
       "requested_at": "2026-12-04T09:00:00Z",
       "status": 200,
-      "body_sha256": "fixture",
+      "body_sha256": "d1a689a951efd2c3fb11d865dcf0aa7fe9f89088fd960177c8dd5f532e0986fc",
       "body_length": 67,
       "error": null
     },
@@ -67,7 +67,7 @@
       "user_agent": "agent",
       "requested_at": "2026-12-04T09:00:00Z",
       "status": 200,
-      "body_sha256": "fixture",
+      "body_sha256": "c3456796e3b22b7e737c0cf1622163bf15823e079e94d9d6a27d2f8996b6ce5b",
       "body_length": 31,
       "error": null
     },
@@ -77,7 +77,7 @@
       "user_agent": "agent",
       "requested_at": "2026-12-04T09:00:00Z",
       "status": 404,
-      "body_sha256": "fixture",
+      "body_sha256": "907ba78b4545338d3539683e63ecb51cf51c10adc9dabd86e92bd52339f298b9",
       "body_length": 9,
       "error": null
     }
@@ -152,7 +152,7 @@
           "name": "missing_path_status",
           "scope": "https://shop.example/nonexistent-path-fixture",
           "expectation": "real 404 for a path the site owner confirms does not exist",
-          "observed": "nonexistent path returned 200 (soft status code; body sha256 fixture)",
+          "observed": "nonexistent path returned 200 (soft status code; body sha256 c3456796e3b22b7e737c0cf1622163bf15823e079e94d9d6a27d2f8996b6ce5b)",
           "verdict": "fail",
           "exchange_ids": [
             "ex004"

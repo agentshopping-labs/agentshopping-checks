@@ -11,7 +11,7 @@
       "Content-Type": "text/html"
     },
     "body_file": "ex001.body",
-    "body_sha256": "fixture",
+    "body_sha256": "16ceb5ee3e0dc13aa9adf31a3ebbe45a1d965b8c2b9f72eaf84e5911e140ed95",
     "body_length": 23,
     "error": null
   },
@@ -27,7 +27,7 @@
       "Content-Type": "text/html"
     },
     "body_file": "ex002.body",
-    "body_sha256": "fixture",
+    "body_sha256": "4ea140588150773ce3aace786aeef7f4049ce100fa649c94fbbddb960f1da942",
     "body_length": 4,
     "error": null
   },
@@ -43,7 +43,7 @@
       "Content-Type": "text/html"
     },
     "body_file": "ex003.body",
-    "body_sha256": "fixture",
+    "body_sha256": "d1a689a951efd2c3fb11d865dcf0aa7fe9f89088fd960177c8dd5f532e0986fc",
     "body_length": 67,
     "error": null
   },
@@ -59,7 +59,7 @@
       "Content-Type": "text/html"
     },
     "body_file": "ex004.body",
-    "body_sha256": "fixture",
+    "body_sha256": "c3456796e3b22b7e737c0cf1622163bf15823e079e94d9d6a27d2f8996b6ce5b",
     "body_length": 31,
     "error": null
   },
@@ -75,7 +75,7 @@
       "Content-Type": "text/html"
     },
     "body_file": "ex005.body",
-    "body_sha256": "fixture",
+    "body_sha256": "907ba78b4545338d3539683e63ecb51cf51c10adc9dabd86e92bd52339f298b9",
     "body_length": 9,
     "error": null
   }
