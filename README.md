@@ -9,6 +9,17 @@ The checker is the delivery engine behind a fixed-fee diagnostic service:
 It is deliberately not a scoring product, a certification authority, a public
 leaderboard, or a hosted platform.
 
+## Want this run on your own domain?
+
+The checks are free to run yourself — that is the point of the repo.
+
+If you would rather not wire it up, the same engine runs as a fixed-scope engagement:
+one domain, one buyer-defined task, one retest after the fix, $300 upfront.
+Send the domain and the task to contact@agentshopping.org and you get a written scope
+before anything is billed.
+
+Not a certification, not a score, not a ranking. No paid listings, no selling passes.
+
 ## What it checks
 
 The upstream spec is pinned to commit
