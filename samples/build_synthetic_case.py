@@ -6,6 +6,7 @@ JSON report, and a replay command. The "storefront" here is fabricated.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -71,7 +72,10 @@ def _write_case(dir_path: Path, fixed: bool) -> dict:
                 status=status,
                 headers={"Content-Type": "text/html"},
                 body_file=body_file,
-                body_sha256="fixture",
+                # Real digest, not a placeholder: `cli.py replay` compares the
+                # stored bytes against this value, so a placeholder makes the
+                # shipped samples fail their own integrity check (exit 2).
+                body_sha256=hashlib.sha256(body).hexdigest(),
                 body_length=len(body),
             )
         )

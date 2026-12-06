@@ -1,6 +1,6 @@
 {
   "report_schema": "agentshopping-checks/report/v1",
-  "generated_at": "2026-12-04T04:30:31Z",
+  "generated_at": "2026-12-06T11:07:31Z",
   "checker": {
     "name": "AgentShopping Checks",
     "version": "0.1.1"
@@ -29,7 +29,7 @@
     ]
   },
   "evidence_manifest": "exchanges.json",
-  "evidence_manifest_sha256": "7a8053ef9e2dc49b3927c454a7ddbd688f5a0409d77ffb3ffe3d006f785facf1",
+  "evidence_manifest_sha256": "cb8c55a7856481d29bd478fe4b9001fe7b219b7c7c29051eddc23ae482dc85f6",
   "evidence": [
     {
       "exchange_id": "ex001",
@@ -37,7 +37,7 @@
       "user_agent": "agent",
       "requested_at": "2026-12-04T09:00:00Z",
       "status": 200,
-      "body_sha256": "fixture",
+      "body_sha256": "16ceb5ee3e0dc13aa9adf31a3ebbe45a1d965b8c2b9f72eaf84e5911e140ed95",
       "body_length": 23,
       "error": null
     },
@@ -47,7 +47,7 @@
       "user_agent": "GPTBot/1.0",
       "requested_at": "2026-12-04T09:00:00Z",
       "status": 200,
-      "body_sha256": "fixture",
+      "body_sha256": "4ea140588150773ce3aace786aeef7f4049ce100fa649c94fbbddb960f1da942",
       "body_length": 4,
       "error": null
     },
@@ -57,7 +57,7 @@
       "user_agent": "agent",
       "requested_at": "2026-12-04T09:00:00Z",
       "status": 200,
-      "body_sha256": "fixture",
+      "body_sha256": "17d3e4127d93027d8323300dd9585a62cf6ce7a5834610a271046b3bcba5f30b",
       "body_length": 58,
       "error": null
     },
@@ -67,7 +67,7 @@
       "user_agent": "agent",
       "requested_at": "2026-12-04T09:00:00Z",
       "status": 404,
-      "body_sha256": "fixture",
+      "body_sha256": "e3ebaa16dd9d9b9fc107c42183fb6cf9d22927e1af03dbbdfa0ccc38e4e4ac31",
       "body_length": 9,
       "error": null
     },
@@ -77,7 +77,7 @@
       "user_agent": "agent",
       "requested_at": "2026-12-04T09:00:00Z",
       "status": 405,
-      "body_sha256": "fixture",
+      "body_sha256": "049aba59a5035ce3ebb781e1f9176faa52302d2f5cb23b9a692673654f334fe6",
       "body_length": 17,
       "error": null
     }

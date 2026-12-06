@@ -1,9 +1,9 @@
 {
   "report_schema": "agentshopping-checks/report/v1",
-  "generated_at": "2026-12-03T14:16:02Z",
+  "generated_at": "2026-12-06T11:08:04Z",
   "checker": {
     "name": "AgentShopping Checks",
-    "version": "0.1.0"
+    "version": "0.1.1"
   },
   "spec": {
     "name": "AgentReady",
@@ -25,9 +25,52 @@
     },
     "nonexistent_path": "/nonexistent-path-",
     "act_probes": [],
-    "nonexistent_url": "https://agentshopping.org/nonexistent-path-a2a4e6b18952"
+    "nonexistent_url": "https://agentshopping.org/nonexistent-path-c87ca52aa08d"
   },
   "evidence_manifest": "exchanges.json",
+  "evidence_manifest_sha256": "372880e071103a9775b8202349bff320e830324ecd94a8de224524ea2974713a",
+  "evidence": [
+    {
+      "exchange_id": "ex001",
+      "url": "https://agentshopping.org/robots.txt",
+      "user_agent": "Mozilla/5.0 (compatible; AgentShoppingChecks/0.1)",
+      "requested_at": "2026-12-06T11:07:58Z",
+      "status": 200,
+      "body_sha256": "f2e4c4d60886089a533b3f9f5bae8cbb15d86ab51630ec448aa7893f183a5dc5",
+      "body_length": 866,
+      "error": null
+    },
+    {
+      "exchange_id": "ex002",
+      "url": "https://agentshopping.org/",
+      "user_agent": "GPTBot/1.0",
+      "requested_at": "2026-12-06T11:07:59Z",
+      "status": 200,
+      "body_sha256": "9ec6854641a1e4b8bea2b5b1b7047ec7f975a84d4c38b624fdf9536a28fd36cd",
+      "body_length": 8292,
+      "error": null
+    },
+    {
+      "exchange_id": "ex003",
+      "url": "https://agentshopping.org/",
+      "user_agent": "Mozilla/5.0 (compatible; AgentShoppingChecks/0.1)",
+      "requested_at": "2026-12-06T11:08:01Z",
+      "status": 200,
+      "body_sha256": "9ec6854641a1e4b8bea2b5b1b7047ec7f975a84d4c38b624fdf9536a28fd36cd",
+      "body_length": 8292,
+      "error": null
+    },
+    {
+      "exchange_id": "ex004",
+      "url": "https://agentshopping.org/nonexistent-path-c87ca52aa08d",
+      "user_agent": "Mozilla/5.0 (compatible; AgentShoppingChecks/0.1)",
+      "requested_at": "2026-12-06T11:08:03Z",
+      "status": 404,
+      "body_sha256": "766c1d6bcb81d3e983fb7adbc19c616d7fc01dafb7893738edc242e2adc59c07",
+      "body_length": 162,
+      "error": null
+    }
+  ],
   "results": [
     {
       "requirement_id": "AR-FIND-01",
@@ -96,7 +139,7 @@
         },
         {
           "name": "missing_path_status",
-          "scope": "https://agentshopping.org/nonexistent-path-a2a4e6b18952",
+          "scope": "https://agentshopping.org/nonexistent-path-c87ca52aa08d",
           "expectation": "real 404 for a path the site owner confirms does not exist",
           "observed": "declared nonexistent path returned a real 404",
           "verdict": "pass",
