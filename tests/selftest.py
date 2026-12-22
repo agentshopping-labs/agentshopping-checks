@@ -66,10 +66,12 @@ class FakeLoader:
 
 def main() -> int:
     failures: list[str] = []
+    ran = [0]
 
-    def check(name: str, got: str, want: str) -> None:
+    def check(name: str, got, want) -> None:
+        ran[0] += 1
         if got != want:
-            failures.append(f"{name}: got {got}, want {want}")
+            failures.append(f"{name}: got {got!r}, want {want!r}")
 
     # 1. FIND-01: robots allows + agent fetch passes.
     robots, b1 = ex("r1", "https://x.test/robots.txt", body=b"User-agent: *\nAllow: /\n")
@@ -155,12 +157,40 @@ def main() -> int:
         dirty = verify_evidence(report, str(d))
         check("integrity tamper caught", str(dirty["verified"]), "False")
 
+    # 9. gzip transport encoding is decoded for evaluation while raw bytes stay hashed.
+    import gzip as _gzip
+    from checks.httpfetch import EvidenceStore, decode_wire_body
+
+    with tempfile.TemporaryDirectory() as tmp2:
+        d2 = Path(tmp2)
+        html = b"<html><title>Schema.org</title>Schema.org</html>"
+        gz = _gzip.compress(html)
+        (d2 / "g1.body").write_bytes(gz)
+        gex = Exchange(
+            id="g1", method="GET", url="https://schema.org/", user_agent="u",
+            requested_at=NOW, status=200, headers={"content-encoding": "gzip"},
+            body_file="g1.body", body_sha256=sha256(gz).hexdigest(),
+            body_length=len(gz), error=None,
+        )
+        (d2 / "exchanges.json").write_text(
+            json.dumps({gex.id: gex.to_dict()}, indent=2), encoding="utf-8"
+        )
+        store = EvidenceStore.open_readonly(str(d2))
+        check("gzip raw bytes still hash",
+              sha256(store.load_body(gex)).hexdigest(), sha256(gz).hexdigest())
+        check("gzip decoded for evaluation", store.load_decoded_body(gex), html)
+        t_gz = {"task": {"url": "https://schema.org/",
+                         "expect": {"type": "contains", "value": "Schema.org"}}}
+        check("read01 gzip answer found",
+              evaluate_read_01(t_gz, gex, store.load_decoded_body).verdict, PASS)
+        check("gzip magic fallback without header", decode_wire_body(gz, None), html)
+
     if failures:
         print("FAILURES:")
         for f in failures:
             print(" -", f)
         return 1
-    print("all self-test checks passed (13 assertions)")
+    print(f"all self-test checks passed ({ran[0]} assertions)")
     return 0
 
 

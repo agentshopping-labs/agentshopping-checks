@@ -29,7 +29,7 @@ def replay(report: dict[str, Any], evidence_dir: str) -> dict[str, Any]:
     act_exs = [ex for ex in exs.values() if ex.url in task.get("act_probes", []) or
                (ex.url.rstrip("/").endswith("/mcp") and task.get("profile") == "product")]
 
-    loader = store.load_body
+    loader = store.load_decoded_body
     results: list[CheckResult] = [
         evaluate_find_01(task, robots_ex, agent_ex, loader),
         evaluate_read_01(task, task_ex, loader),

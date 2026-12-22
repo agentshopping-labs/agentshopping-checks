@@ -45,7 +45,7 @@ def run_live(task: dict[str, Any], evidence_dir: str, timeout: int) -> dict[str,
             probe_url = path if path.startswith("http") else base + path
             act_exs.append(store.fetch(probe_url, user_agent=DEFAULT_UA, timeout=timeout))
 
-    loader = store.load_body
+    loader = store.load_decoded_body
     results = [
         evaluate_find_01(task, robots_ex, agent_ex, loader),
         evaluate_read_01(task, task_ex, loader),

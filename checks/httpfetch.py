@@ -2,17 +2,64 @@
 
 from __future__ import annotations
 
+import gzip
 import json
 import os
 import time
 import urllib.error
 import urllib.request
+import zlib
 from datetime import datetime, timezone
 from pathlib import Path
 
 from .models import Exchange, sha256_bytes
 
 DEFAULT_UA = "Mozilla/5.0 (compatible; AgentShoppingChecks/0.1)"
+
+
+def _header_ci(headers: dict[str, str] | None, name: str) -> str | None:
+    """Case-insensitive response-header lookup (servers vary in casing)."""
+    if not headers:
+        return None
+    target = name.lower()
+    for k, v in headers.items():
+        if k.lower() == target:
+            return v
+    return None
+
+
+def decode_wire_body(raw: bytes, exchange: Exchange | None = None) -> bytes:
+    """Decode transport compression for *evaluation only*.
+
+    Evidence on disk and ``body_sha256`` stay the raw wire bytes (that is what
+    integrity verification hashes); this is the single place that turns them
+    into the bytes an agent/browser would actually see. Uses the declared
+    Content-Encoding (case-insensitive) with magic-byte fallback, so evidence
+    captured before this fix replays identically. Unknown/broken encoding is
+    returned raw rather than raising, so a fetch never crashes evaluation.
+    """
+    if not raw:
+        return raw
+    encoding = ""
+    if exchange is not None:
+        encoding = (_header_ci(exchange.headers, "Content-Encoding") or "").lower()
+    gzip_magic = raw[:2] == b"\x1f\x8b"
+    if not encoding:
+        if gzip_magic:
+            encoding = "gzip"
+        elif raw[:2] in (b"\x78\x9c", b"\x78\xda", b"\x78\x01"):
+            encoding = "deflate"
+    try:
+        if "gzip" in encoding or gzip_magic:
+            return gzip.decompress(raw)
+        if "deflate" in encoding:
+            try:
+                return zlib.decompress(raw)
+            except zlib.error:
+                return zlib.decompress(raw, -zlib.MAX_WBITS)
+    except Exception:
+        return raw
+    return raw
 
 
 def utc_now_iso() -> str:
@@ -93,9 +140,14 @@ class EvidenceStore:
         return exchange
 
     def load_body(self, exchange: Exchange) -> bytes:
+        """Raw stored wire bytes. Used by evidence-integrity hashing."""
         if not exchange.body_file:
             return b""
         return (self.evidence_dir / exchange.body_file).read_bytes()
+
+    def load_decoded_body(self, exchange: Exchange) -> bytes:
+        """Transport-decompressed bytes for verdict evaluation."""
+        return decode_wire_body(self.load_body(exchange), exchange)
 
     def save_manifest(self) -> str:
         manifest = {ex_id: ex.to_dict() for ex_id, ex in self.exchanges.items()}
